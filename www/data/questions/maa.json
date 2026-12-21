@@ -10,14 +10,14 @@
     "commandTerm": "find",
     "marks": 1,
     "prompt": "Let f(x) = 2x + 3 and g(x) = x² − 1. What is (f ∘ g)(2)?",
-    "markScheme": "B — g(2) = 2² − 1 = 3; f(g(2)) = f(3) = 2(3) + 3 = 9. Wait: 2×3+3 = 9. Recalculate: g(2) = 4−1 = 3; f(3) = 2(3)+3 = 9. Correct answer is A: 9.",
+    "markScheme": "A — g(2) = 2² − 1 = 3, so (f ∘ g)(2) = f(3) = 2(3) + 3 = 9.",
     "choices": {
       "A": "9",
       "B": "10",
       "C": "7",
       "D": "11"
     },
-    "answer": "B"
+    "answer": "A"
   },
   {
     "id": "maa-002",
@@ -70,14 +70,14 @@
     "commandTerm": "find",
     "marks": 1,
     "prompt": "The sum of the first 10 terms of an arithmetic sequence is 145. If the first term is 1, what is the common difference?",
-    "markScheme": "A — Sₙ = n/2 · (2a + (n−1)d). So 145 = 10/2 · (2(1) + 9d) = 5(2 + 9d). 29 = 2 + 9d → 9d = 27 → d = 3. Wait: 145/5 = 29; 29 − 2 = 27; 27/9 = 3. Correct answer is B: d = 3.",
+    "markScheme": "B — Sₙ = n/2 · (2a + (n − 1)d), so 145 = 10/2 · (2(1) + 9d) = 5(2 + 9d). Then 29 = 2 + 9d, 9d = 27, d = 3.",
     "choices": {
       "A": "2",
       "B": "3",
       "C": "2.5",
       "D": "3.5"
     },
-    "answer": "A"
+    "answer": "B"
   },
   {
     "id": "maa-005",
@@ -110,14 +110,14 @@
     "commandTerm": "find",
     "marks": 1,
     "prompt": "Vectors a = (2, −1, 3) and b = (1, 4, −2). What is a · b (the dot product)?",
-    "markScheme": "C — a · b = (2)(1) + (−1)(4) + (3)(−2) = 2 − 4 − 6 = −8. Wait: 2 − 4 − 6 = −8. Correct answer is A: −8.",
+    "markScheme": "A — a · b = (2)(1) + (−1)(4) + (3)(−2) = 2 − 4 − 6 = −8.",
     "choices": {
       "A": "−8",
       "B": "0",
       "C": "−4",
       "D": "4"
     },
-    "answer": "C"
+    "answer": "A"
   },
   {
     "id": "maa-007",
@@ -150,14 +150,14 @@
     "commandTerm": "find",
     "marks": 1,
     "prompt": "What is the coefficient of x³ in the binomial expansion of (2 + x)⁵?",
-    "markScheme": "B — Using the binomial theorem: C(5,3) · 2² · x³ = 10 · 4 · x³ = 40x³. Wait: C(5,3) = 10; 2^(5−3) = 4; 10 × 4 = 40. Correct answer is A: 40.",
+    "markScheme": "A — The x³ term is C(5,3) · 2^(5−3) · x³ = 10 · 4 · x³ = 40x³, so the coefficient is 40.",
     "choices": {
       "A": "40",
       "B": "80",
       "C": "10",
       "D": "160"
     },
-    "answer": "B"
+    "answer": "A"
   },
   {
     "id": "maa-009",

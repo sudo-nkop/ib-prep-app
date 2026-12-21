@@ -55,7 +55,7 @@ Product direction agreed in this session:
 | Offline | Service worker exists but is misconfigured for the GitHub Pages path (see §14) |
 | Accounts / sync | None |
 | Tests | None |
-| Correctness | **4 of the 8 Math AA MCQs have the wrong answer key** (see §14.1) |
+| Correctness | 4 wrong Math AA answer keys found and fixed (see §14.1); legacy Physics MCQs not yet hand-checked |
 
 ---
 
@@ -451,18 +451,18 @@ Physics SL is organised on the **old (2016) syllabus** numbering (Topics 1–8).
 
 Ordered by how much they hurt a student.
 
-### 14.1 Wrong answer keys in Math AA (critical)
+### 14.1 Wrong answer keys in Math AA (fixed)
 
-The `answer` field disagrees with the mark scheme's own working. Students who answer correctly are marked wrong.
+The `answer` field disagreed with the mark scheme's own working, so students who answered correctly were marked wrong. Fixed in both `www/data/questions/maa.json` and the legacy `www/data/questions.json`, with the mark schemes rewritten. A scan of every MCQ found no other case where the mark scheme's leading letter disagrees with `answer`.
 
-| id | Stored `answer` | Correct | Why |
+| id | Was | Now | Why |
 |---|---|---|---|
 | `maa-001` | B (10) | **A (9)** | g(2)=3, f(3)=9 |
 | `maa-004` | A (2) | **B (3)** | 145 = 5(2+9d) → d = 3 |
 | `maa-006` | C (−4) | **A (−8)** | 2 − 4 − 6 = −8 |
 | `maa-008` | B (80) | **A (40)** | C(5,3)·2²=40 |
 
-The mark schemes for these also contain visible "Wait: … recalculate" text. Rewrite them. The 15 legacy Physics questions have not been independently checked and deserve the same audit. **Lesson for the rebuild:** an automated check that recomputes numeric MCQ answers, plus a human review step before any question goes live.
+The 15 legacy Physics questions have not been independently checked and deserve the same audit. **Lesson for the rebuild:** an automated check that recomputes numeric MCQ answers, plus a human review step before any question goes live.
 
 ### 14.2 Logic bugs
 
@@ -723,7 +723,7 @@ Home-server hosting notes: put it behind a reverse proxy (Caddy gives automatic 
 
 | Phase | Deliverable | Done when |
 |---|---|---|
-| 0 | Fix §14.1 answer keys in the current app | 4 MAA answers corrected and deployed |
+| 0 | ~~Fix §14.1 answer keys in the current app~~ | done |
 | 1 | New repo skeleton: TS, router, Dexie, Zod schema, CI, PWA with correct base path | empty app installs and works offline on Pages |
 | 2 | Content pipeline + Math AA SL syllabus tree + migrate existing questions to v2 | CI green on all content |
 | 3 | Practice flow: subject → filters → quiz → results with multi-part + partial credit | parity with today minus bugs |
@@ -738,7 +738,7 @@ Home-server hosting notes: put it behind a reverse proxy (Caddy gives automatic 
 
 ## 17. Migration checklist
 
-- [ ] Fix `maa-001`, `maa-004`, `maa-006`, `maa-008` answer keys and clean their mark schemes.
+- [x] Fix `maa-001`, `maa-004`, `maa-006`, `maa-008` answer keys and clean their mark schemes.
 - [ ] Audit the 15 legacy Physics questions the same way.
 - [ ] Merge physics topic names (`Atomic & Nuclear` → one name).
 - [ ] Write a one-off script converting v1 questions → v2 (`choices` object → array, `prompt` → `stem` + `parts`, `topic` → `syllabus` codes, keep `id` mapping table).
