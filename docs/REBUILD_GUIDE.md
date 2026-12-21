@@ -52,7 +52,7 @@ Product direction agreed in this session:
 | Subjects | 7 (2 "active", 5 "beta") |
 | Questions | 168 total: Physics SL 63, every other subject 15 |
 | Math rendering | KaTeX 0.16.9 from jsDelivr, auto-render on `$…$` and `$$…$$` |
-| Offline | Service worker exists but is misconfigured for the GitHub Pages path (see §14) |
+| Offline | Works at any base path (fixed, see §14.3). Shell, all question files and KaTeX are cached |
 | Accounts / sync | None |
 | Tests | None |
 | Correctness | 4 wrong Math AA answer keys found and fixed (see §14.1); legacy Physics MCQs not yet hand-checked |
@@ -424,8 +424,8 @@ Issues: no light theme, `color-mix()` in calc banners needs a recent browser, ma
 
 ## 12. PWA, offline and deployment
 
-- **Manifest:** standalone, portrait, `start_url: /ib-prep-app/`, theme `#3b82f6`, background `#0f172a`, two maskable icons.
-- **Service worker (`sw.js`, cache `ib-prep-v1`):** precaches `/`, `/index.html`, `/app.js`, `/styles.css`, `/manifest.json` with **absolute** paths; network-first only for paths ending in `questions.json`; cache-first for everything else.
+- **Manifest:** standalone, portrait, `start_url: ./` and `scope: ./` (relative, so it works on Pages and a home server), theme `#3b82f6`, background `#0f172a`, two maskable icons.
+- **Service worker (`sw.js`, cache `ib-prep-v2`):** resolves every URL against its own location. Install precaches the shell, every file listed in `data/questions/index.json`, and the 3 KaTeX files (data and KaTeX best-effort). Strategies: navigations network-first with cached `index.html` fallback; same-origin `.json` network-first; other same-origin files stale-while-revalidate; jsDelivr cache-first. Old `ib-prep-*` caches are deleted on activate.
 - **Deploy:** `.github/workflows/deploy.yml` uploads `./www` to Pages on push to `main` or manual dispatch. Live URL pattern: `https://<user>.github.io/ib-prep-app/`.
 - **Local dev:** `./run.sh` (Python on port 8765) or VS Code Live Server on `www/index.html`. Opening the HTML via `file://` fails because `fetch` of the JSON is blocked.
 
@@ -481,11 +481,11 @@ The 15 legacy Physics questions have not been independently checked and deserve 
 | 11 | Duplicate physics topic chip | data uses two names | confusing filter |
 | 12 | `SUBJECTS.topics` unused and out of sync with data | registry vs data | two sources of truth |
 
-### 14.3 Offline / PWA bugs
+### 14.3 Offline / PWA bugs (fixed)
 
-- `sw.js` precaches `/index.html` etc. On GitHub Pages the app lives under `/ib-prep-app/`, so those requests 404, `cache.addAll` rejects, and the service worker never installs. Offline mode does not work in production.
-- Per-subject files (`maa.json`, `physics-sl.json`) are served cache-first, because the network-first rule only matches names ending in `questions.json`. Once cached, new questions never reach returning users.
-- Cache name is never bumped, so `app.js`/`styles.css` updates are also stuck behind cache-first.
+- Was: `sw.js` precached `/index.html` etc. with absolute paths. Under `/ib-prep-app/` those 404'd, `cache.addAll` rejected, and the worker never installed. Now: paths resolve against the worker's location.
+- Was: per-subject question files were cache-first, so new questions never reached returning users. Now: all `.json` is network-first with cache fallback.
+- Was: `app.js`/`styles.css` stuck behind cache-first with a never-bumped cache name. Now: stale-while-revalidate, so updates show on the next load. KaTeX fonts are cached at runtime the first time a page with maths loads online; bundling KaTeX locally (§16.6) would make that guaranteed.
 
 ### 14.4 Dead code and leftovers
 
@@ -745,7 +745,7 @@ Home-server hosting notes: put it behind a reverse proxy (Caddy gives automatic 
 - [ ] Write a localStorage → IndexedDB migrator: `ib_progress` counters become synthetic attempts (mark them `legacy: true`), `ib_flagged` → `flags`, `ib_custom_qs` + `ib_imported_*` → `customQs`, `ib_profile` → `profile`.
 - [ ] Ship the migrator in the new app so existing students keep history.
 - [ ] Delete root `data/`, `www/data/index.json`, `www/data/questions.json`.
-- [ ] Replace `sw.js` with Workbox config; bump cache on each deploy.
+- [ ] Replace hand-written `sw.js` with Workbox config in the new stack (current `sw.js` is fixed and fine until then).
 - [ ] Add a "Back up my progress" export before doing anything destructive.
 
 ---
