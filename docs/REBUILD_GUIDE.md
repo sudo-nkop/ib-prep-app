@@ -50,7 +50,7 @@ Product direction agreed in this session:
 | Hosting | GitHub Pages via Actions (deploys `./www` on push to `main`) |
 | Storage | `localStorage` only, 5 fixed keys plus one key per subject for imports |
 | Subjects | 7 (2 "active", 5 "beta") |
-| Questions | 168 total: Physics SL 63, every other subject 15 |
+| Questions | 228 total: Math AA 75, Physics SL 63, every other subject 15 |
 | Math rendering | KaTeX 0.16.9 from jsDelivr, auto-render on `$…$` and `$$…$$` |
 | Offline | Works at any base path (fixed, see §14.3). Shell, all question files and KaTeX are cached |
 | Accounts / sync | None |
@@ -436,7 +436,7 @@ Issues: no light theme, `color-mix()` in calc banners needs a recent browser, ma
 | Subject | Qs | MCQ / SA / Essay | Topics present in data | New fields |
 |---|---|---|---|---|
 | Physics SL | 63 | 37 / 21 / 5 | Measurements & Uncertainties 6, Mechanics 14, Thermal 9, Waves 9, E&M 10, Circular Motion & Gravitation 6, Atomic Nuclear & Particle 6, *Atomic & Nuclear 3 (legacy name)* | 48 of 63 have `subtopic`, `syllabusRef`, `calculator`, `workings` |
-| Math AA | 15 | 8 / 5 / 2 | Functions 3, Calculus 4, Algebra & Number 3, Stats & Prob 3, Geometry & Trig 2 | none |
+| Math AA | 75 | 28 / 35 / 12 | Functions 15, Calculus 16, Algebra & Number 15, Stats & Prob 15, Geometry & Trig 14 | 60 of 75 have `subtopic`, `syllabusRef`, `calculator`, `workings` |
 | History HL | 15 | 6 / 5 / 4 | Rights and Protest 8, Move to Global War 7 | none |
 | History SL | 15 | 6 / 5 / 4 | same two topics, different questions | none |
 | TOK | 15 | 0 / 6 / 9 | 5 themes | none |
