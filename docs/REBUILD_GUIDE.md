@@ -55,7 +55,7 @@ Product direction agreed in this session:
 | Offline | Works at any base path (fixed, see §14.3). Shell, all question files and KaTeX are cached |
 | Accounts / sync | None |
 | Tests | None |
-| Correctness | 4 wrong Math AA answer keys found and fixed (see §14.1); legacy Physics MCQs not yet hand-checked |
+| Correctness | 4 wrong Math AA answer keys found and fixed (see §14.1); all 63 Physics questions checked, nine corrected, no wrong keys |
 
 ---
 
@@ -462,7 +462,7 @@ The `answer` field disagreed with the mark scheme's own working, so students who
 | `maa-006` | C (−4) | **A (−8)** | 2 − 4 − 6 = −8 |
 | `maa-008` | B (80) | **A (40)** | C(5,3)·2²=40 |
 
-The 15 legacy Physics questions have not been independently checked and deserve the same audit. **Lesson for the rebuild:** an automated check that recomputes numeric MCQ answers, plus a human review step before any question goes live.
+All 63 Physics questions were later solved independently: no wrong keys, nine other corrections (rounding, missing or contradictory data, one MCQ with two defensible answers). **Lesson for the rebuild:** an automated check that recomputes numeric MCQ answers, plus a human review step before any question goes live.
 
 ### 14.2 Logic bugs
 
