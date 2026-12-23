@@ -624,6 +624,7 @@ body {
   font-size: 0.95rem;
   line-height: 1.65;
   color: var(--text);
+  white-space: pre-wrap;
 }
 
 /* MCQ Options */
