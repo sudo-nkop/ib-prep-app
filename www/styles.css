@@ -108,6 +108,18 @@ body {
   text-overflow: ellipsis;
 }
 
+.top-bar-subtitle {
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.legal-notice {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  text-align: center;
+}
+
 .top-bar-left {
   width: 64px;
   display: flex;

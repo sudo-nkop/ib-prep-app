@@ -1,5 +1,5 @@
 // IB Prep App Service Worker
-const CACHE_NAME = 'ib-prep-v1';
+const CACHE_NAME = 'ib-prep-v3';
 const SHELL_FILES = [
   '/',
   '/index.html',
