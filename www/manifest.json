@@ -1,7 +1,7 @@
 {
-  "name": "IB Diploma Prep",
-  "short_name": "IB Prep",
-  "description": "IB Diploma exam preparation app with practice questions across all subjects",
+  "name": "Conti's Review",
+  "short_name": "Conti's Review",
+  "description": "Practice questions for IB Diploma exams, across all subjects",
   "start_url": "/ib-prep-app/",
   "display": "standalone",
   "background_color": "#0f172a",

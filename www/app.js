@@ -1177,7 +1177,7 @@ function openGithubIssue() {
     description || '*(No description provided)*',
     '',
     '---',
-    '*Submitted via IB Prep App*',
+    "*Submitted via Conti's Review*",
   ];
 
   const issueUrl = 'https://github.com/sudo-nkop/ib-prep-app/issues/new'

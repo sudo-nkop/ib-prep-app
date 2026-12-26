@@ -15,7 +15,7 @@
   <rect width="900" height="720" fill="#0f172a" rx="12"/>
 
   <!-- Title -->
-  <text x="450" y="36" text-anchor="middle" fill="#f1f5f9" font-size="18" font-weight="800">IB Prep App — Architecture</text>
+  <text x="450" y="36" text-anchor="middle" fill="#f1f5f9" font-size="18" font-weight="800">Conti's Review (IB Diploma exams) — Architecture</text>
   <text x="450" y="54" text-anchor="middle" fill="#64748b" font-size="11">Vanilla JS PWA · No build step · Deployed to GitHub Pages</text>
 
   <!-- ══ BROWSER ZONE ══ -->
